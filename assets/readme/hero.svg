@@ -3,7 +3,7 @@
   <title id="heroTitle">ai-trace-cleanup — Word 稿件去 AI 痕迹工具</title>
   <desc id="heroDesc">左侧是项目名与一句话价值：交付 Word 稿前跑一遍，把 AI 痕迹清掉；机械层自动替换，语义与版式只出建议。
     右侧列出八层判据，其中 I/S/P 三层（不可见字符、空白与间距、标点符号，共 20 条规则）可自动落盘，
-    M/B/F/L/C 五层（Markdown 残留、段落与换行、格式与样式、语言层 AI 味、内容层，共 45 条规则）只出建议。</desc>
+    M/B/F/L/C 五层（Markdown 残留、段落与换行、格式与样式、语言层 AI 味、内容层，共 46 条规则）只出建议。</desc>
 
   <defs>
     <style>
@@ -82,6 +82,6 @@
 
     <text class="mono muted" x="700" y="360" font-size="18" font-weight="700">C</text>
     <text class="sans body" x="730" y="359" font-size="17">内容层</text>
-    <text class="mono muted" x="1136" y="359" font-size="14" text-anchor="end">7 条规则</text>
+    <text class="mono muted" x="1136" y="359" font-size="14" text-anchor="end">8 条规则</text>
   </g>
 </svg>

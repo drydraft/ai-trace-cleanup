@@ -236,6 +236,32 @@ def main() -> int:
           "M11 共 %d 条，全部来自正文转义残留" % len(m11))
     check(bool(m11), r"正文里的转义残留 \* \_ \( \) 仍报 M11")
 
+    # C08 模板填写提示残留：正向必报 + 反例不误报
+    import re as _re
+    c08_pat = next(p for rid, _, _, p, _ in C_PATTERNS if rid == "C08")
+    c08_pos = [
+        "具状人（签名并捺印）：",
+        "起诉人(公章和签名)",
+        "诉讼请求：（请按需勾选）",
+        "法定代表人：张三（写明职务）",
+        "联系方式（必填）：",
+        "备注（提交前请删除）",
+        "【填写说明】",
+    ]
+    c08_neg = [
+        "具状人：",
+        "药物治疗：止痛消肿（按需）。",
+        "医疗费485.64元（以实际医疗票据为准）。",
+        "括号内空格（说明文字）与尾随空格",
+        "双方于合同签署（含电子签章生效）后三日内付款。",
+    ]
+    c08_miss = [s for s in c08_pos if not _re.search(c08_pat, s)]
+    c08_fp = [s for s in c08_neg if _re.search(c08_pat, s)]
+    check(not c08_miss, "C08 正向命中 %d 类模板填写/签章提示" % len(c08_pos),
+          ("漏报：%s" % "、".join(c08_miss)) if c08_miss else "")
+    check(not c08_fp, "C08 反例不误报（%d 条正常括号说明）" % len(c08_neg),
+          ("误报：%s" % "、".join(c08_fp)) if c08_fp else "")
+
     print("\n── T7 二次 apply 无事可做 ──")
     rc, out = run(os.path.join(ROOT, "scripts", "docx_apply.py"), CLEAN,
                   "--out", os.path.join(HERE, "clean2.docx"))
